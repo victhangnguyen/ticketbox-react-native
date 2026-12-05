@@ -11,10 +11,13 @@ import EventDeleteScreen from "./screens/EventDeleteScreen";
 import BulkDeleteScreen from "./screens/BulkDeleteScreen";
 import CreateEventScreen from "./screens/CreateEventScreen";
 import BatchCreateEventsScreen from "./screens/BatchCreateEventsScreen";
+import FeaturedEventsScreen from "./screens/FeaturedEventsScreen";
 
 export default function App() {
   return (
     <ScrollView>
+      {/* C04L03-03: Getter Quyết Định Thuộc Tính JSON — isFree(), Getter Tính Toán Và Field Thiếu Getter*/}
+      <FeaturedEventsScreen />
       {/* C04L02-03: Nhận Yêu Cầu POST Có Body JSON — Vì Sao Trình Duyệt Không Đủ */}
       <EchoScreen />
       {/* C04L01-01: Đọc Từng Phần Của Một Yêu Cầu Và Phản Hồi GET Bằng REST Client */}
