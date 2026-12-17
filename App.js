@@ -13,14 +13,17 @@ import CreateEventScreen from "./screens/CreateEventScreen";
 import BatchCreateEventsScreen from "./screens/BatchCreateEventsScreen";
 import FeaturedEventsScreen from "./screens/FeaturedEventsScreen";
 import FeaturedEventDetailScreen from "./screens/FeaturedEventDetailScreen";
+import OrganizerEventsScreen from "./screens/OrganizerEventsScreen";
 
 export default function App() {
   return (
     <ScrollView>
-    {/* C04L04-02:  Tra Cứu Một Sự Kiện Nổi Bật Bằng @PathVariable int Và Quan Sát Các Giá Trị Không Hợp Lệ */}
+      {/* C04L04-02: Tra Cứu Một Sự Kiện Nổi Bật Bằng @PathVariable int Và Quan Sát Các Giá Trị Không Hợp Lệ */}
       <FeaturedEventDetailScreen />
       {/* C04L03-03: Getter Quyết Định Thuộc Tính JSON — isFree(), Getter Tính Toán Và Field Thiếu Getter*/}
       <FeaturedEventsScreen />
+      {/* C04L04-03: Path Variable Kiểu String — Sự Kiện Của Một Nhà Tổ Chức, Mã Hóa URL Và Quy Tắc Khớp Tên */}
+      <OrganizerEventsScreen />
       {/* C04L02-03: Nhận Yêu Cầu POST Có Body JSON — Vì Sao Trình Duyệt Không Đủ */}
       <EchoScreen />
       {/* C04L01-01: Đọc Từng Phần Của Một Yêu Cầu Và Phản Hồi GET Bằng REST Client */}
