@@ -1,6 +1,7 @@
 // Path: screens/EventDetailScreen.tsx (TicketBox - React Native)
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, Alert, StyleSheet } from "react-native";
+import { readApiError } from "../utils/apiError";
 
 // Android Emulator dung 10.0.2.2; iOS Simulator dung localhost
 const API_BASE_URL = "http://localhost:8080";
@@ -11,7 +12,7 @@ interface Event {
   organizerName: string;
   ticketPrice: number;
   // C03L10-03: Cập nhật Địa điểm tổ chức trong interface Event
-  venue?: string | null; 
+  venue?: string | null;
 }
 
 export default function EventDetailScreen() {
@@ -30,8 +31,12 @@ export default function EventDetailScreen() {
         setMessage(`Khong tim thay su kien co ma ${idText}`);
         return;
       }
+      // C04L06-02: EventController (Làm Việc Với Database) Dùng Chung Handler Toàn Cục
+      // Thay đoạn xử lý riêng mã 404 bằng việc đọc JSON lỗi thống nhất của Backend
       if (!response.ok) {
-        throw new Error(`Server tra ve ma loi ${response.status}`);
+        const err = await readApiError(response);
+        setMessage(err.message);
+        return;
       }
 
       const data: Event = await response.json();
@@ -60,7 +65,7 @@ export default function EventDetailScreen() {
           <Text style={styles.name}>{event.eventName}</Text>
           <Text>To chuc boi: {event.organizerName}</Text>
           <Text>Gia ve: {event.ticketPrice.toLocaleString()} VND</Text>
-          <Text>Dia diem: {event.venue ?? 'Chua cap nhat'}</Text>
+          <Text>Dia diem: {event.venue ?? "Chua cap nhat"}</Text>
         </View>
       )}
     </View>

@@ -19,7 +19,7 @@ export default function App() {
   return (
     <ScrollView>
       {/* C04L04-02: Tra Cứu Một Sự Kiện Nổi Bật Bằng @PathVariable int Và Quan Sát Các Giá Trị Không Hợp Lệ */}
-      {/* C04L05-02: @ExceptionHandler Biến Ngoại Lệ Thành Phản Hồi 404 Có Cấu Trúc*/}
+      {/* Update: C04L05-02: @ExceptionHandler Biến Ngoại Lệ Thành Phản Hồi 404 Có Cấu Trúc*/}
       <FeaturedEventDetailScreen />
       {/* C04L03-03: Getter Quyết Định Thuộc Tính JSON — isFree(), Getter Tính Toán Và Field Thiếu Getter*/}
       <FeaturedEventsScreen />
@@ -33,6 +33,7 @@ export default function App() {
       <EventListScreen />
       {/* C03L07-03 Tìm Kiếm Sự Kiện Theo Từ Khóa Bằng LIKE Và OR */}
       <EventSearchScreen />
+      {/* Update: C04L06-02: EventController (Làm Việc Với Database) Dùng Chung Handler Toàn Cục */}
       <EventDetailScreen />
       {/* C03L08-02 Chỉnh Sửa Sự Kiện Từ Ứng Dụng React Native Qua PUT /api/events/{id} */}
       <EventEditScreen />
