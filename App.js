@@ -19,6 +19,7 @@ export default function App() {
   return (
     <ScrollView>
       {/* C04L04-02: Tra Cứu Một Sự Kiện Nổi Bật Bằng @PathVariable int Và Quan Sát Các Giá Trị Không Hợp Lệ */}
+      {/* C04L05-02: @ExceptionHandler Biến Ngoại Lệ Thành Phản Hồi 404 Có Cấu Trúc*/}
       <FeaturedEventDetailScreen />
       {/* C04L03-03: Getter Quyết Định Thuộc Tính JSON — isFree(), Getter Tính Toán Và Field Thiếu Getter*/}
       <FeaturedEventsScreen />

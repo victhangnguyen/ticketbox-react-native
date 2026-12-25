@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, Alert, StyleSheet } from "react-native";
 import { describeStatus } from "../utils/httpStatus";
+import { readApiError } from "../utils/apiError";
 
 // C04L04-02: Tra Cứu Một Sự Kiện Nổi Bật Bằng @PathVariable int Và Quan Sát Các Giá Trị Không Hợp Lệ
 
@@ -28,11 +29,14 @@ export default function FeaturedEventDetailScreen() {
       // eventId nằm trong đường dẫn: đây chính là path variable
       const response = await fetch(`${API_BASE_URL}/api/featured-events/${eventId}`);
 
+      // C04L05-02: @ExceptionHandler Biến Ngoại Lệ Thành Phản Hồi 404 Có Cấu Trúc
       if (!response.ok) {
-        // Dùng nhóm mã trạng thái để chọn thông báo phù hợp (500, 400...)
-        setMessage(`Loi ${response.status}: ${describeStatus(response.status)}`);
+        // Đọc JSON lỗi của Backend (status, message, timestamp) thay vì chỉ nhìn mã trạng thái
+        const err = await readApiError(response);
+        setMessage(`Loi ${err.status}: ${err.message}`);
         return;
       }
+
       const data: FeaturedEvent = await response.json();
       setEvent(data);
     } catch (error) {
